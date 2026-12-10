@@ -1,0 +1,26 @@
+title: vgzForm
+class: info.magnolia.module.form.templates.components.FormParagraph
+renderType: freemarker
+templateScript: /vgz-module/templates/form/form.ftl
+dialog: vgz-module:components/vgzForm
+modelClass: info.magnolia.module.form.templates.components.FormModel
+formProcessors:
+  - name: sendContactEMail
+    class: info.magnolia.module.form.processors.SendContactEMailProcessor
+    enabled: true
+  - name: sendConfirmationEMail
+    class: info.magnolia.module.form.processors.SendConfirmationEMailProcessor
+    enabled: true
+  - name: trackEMail
+    class: info.magnolia.module.form.processors.TrackEmailProcessor
+    loggerName: log-form
+parameters:
+  formEnctype: multipart/form-data
+areas:
+  fieldsets:
+    enabled: true
+    templateScript: /form/generic/listArea.ftl
+    type: list
+    availableComponents:
+      formGroupFields:
+        id: form:components/formGroupFields

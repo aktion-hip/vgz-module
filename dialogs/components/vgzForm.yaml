@@ -1,0 +1,150 @@
+form:
+  label: VGZ Form
+  tabs:
+    - name: tabMain
+      label: Form
+      fields:
+        - name: formTitle
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: Title
+          i18n: true
+        - name: formText
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: Text
+          i18n: true
+          rows: 2
+        - name: formName
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: Form Name
+
+    - name: tabSubmit
+      label: Submit settings
+      fields:
+        - name: errorTitle
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: Error Title
+          i18n: true
+        - name: successTitle
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: Success Title
+          i18n: true
+        - name: successMessage
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: Text
+          i18n: true
+        - name: trackMail
+          class: info.magnolia.ui.form.field.definition.CheckboxFieldDefinition
+          label: Track Mail
+          buttonLabel: Enable log file based mail tracking
+          defaultValue: 'false'
+          type: Boolean
+
+    - name: tabContactEmail
+      label: E-Mail
+      fields:
+        - name: contactMailFrom
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: From
+          description: 'You can use form field names with freemarker tags, e.g. ${email}'
+          rows: 1
+          type: String
+        - name: contactMailTo
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: To
+          description: 'You can use form field names with freemarker tags, e.g. ${email}'
+          rows: 1
+          type: String
+        - name: contactMailSubject
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: Subject
+          description: 'You can use form field names with freemarker tags, e.g. ${subject}'
+          i18n: true
+          rows: 1
+          type: String
+        # Unique field name: the legacy-to-new-UI dialog converter drops duplicate names across tabs.
+        - name: contactFreemarkerParams
+          class: info.magnolia.module.form.fields.definition.StaticFormFieldDefinition
+          label: 'Available fields for freemarker syntax:'
+        - name: contentType
+          class: info.magnolia.ui.form.field.definition.SwitchableFieldDefinition
+          label: Type
+          type: String
+          options:
+            - name: text
+              label: text
+              value: text
+              selected: true
+            - name: html
+              label: html
+              value: html
+              selected: false
+          fields:
+            - name: text
+              class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+              i18n: true
+              rows: 10
+            - name: html
+              class: info.magnolia.ui.form.field.definition.CodeFieldDefinition
+              i18n: true
+              language: html
+
+    - name: tabConfirmEmail
+      label: Confirmation E-Mail
+      fields:
+        - name: sendConfirmation
+          class: info.magnolia.ui.form.field.definition.CheckboxFieldDefinition
+          label: Send confirmation
+          buttonLabel: Send a confirmation email to the submitting user
+          defaultValue: 'false'
+          type: Boolean
+        - name: confirmMailFrom
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: From
+          description: 'You can use form field names with freemarker tags, e.g. ${email}'
+          rows: 1
+          type: String
+        - name: confirmMailTo
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: To
+          description: 'You can use form field names with freemarker tags, e.g. ${email}'
+          defaultValue: '${email}'
+          rows: 1
+          type: String
+        - name: confirmMailSubject
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: Subject
+          description: 'You can use form field names with freemarker tags, e.g. ${subject}'
+          i18n: true
+          rows: 1
+          type: String
+        - name: confirmFreemarkerParams
+          class: info.magnolia.module.form.fields.definition.StaticFormFieldDefinition
+          label: 'Available fields for freemarker syntax:'
+        - name: confirmContentType
+          class: info.magnolia.ui.form.field.definition.SwitchableFieldDefinition
+          label: Type
+          type: String
+          options:
+            - name: text
+              label: text
+              value: text
+              selected: true
+            - name: html
+              label: html
+              value: html
+              selected: false
+          fields:
+            - name: text
+              class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+              i18n: true
+              rows: 10
+            - name: html
+              class: info.magnolia.ui.form.field.definition.CodeFieldDefinition
+              i18n: true
+              language: html
+
+actions:
+  commit:
+    class: info.magnolia.ui.dialog.action.SaveDialogActionDefinition
+  cancel:
+    class: info.magnolia.ui.dialog.action.CancelDialogActionDefinition

@@ -18,6 +18,8 @@ areas:
         id: vgz-module:components/vgzPersonen
       form:
         id: form:components/form
+      vgzForm:
+        id: vgz-module:components/vgzForm
       vgzToggleContainer:
         id: vgz-module:components/vgzToggleContainer
   rigth:
@@ -33,5 +35,7 @@ areas:
         id: vgz-module:components/vgzPersonen
       form:
         id: form:components/form
+      vgzForm:
+        id: vgz-module:components/vgzForm
       vgzToggleContainer:
         id: vgz-module:components/vgzToggleContainer

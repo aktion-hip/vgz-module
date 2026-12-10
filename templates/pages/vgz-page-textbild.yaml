@@ -16,5 +16,7 @@ areas:
         id: mtk2:components/linkList
       form:
         id: form:components/form
+      vgzForm:
+        id: vgz-module:components/vgzForm
       vgzToggleContainer:
         id: vgz-module:components/vgzToggleContainer
