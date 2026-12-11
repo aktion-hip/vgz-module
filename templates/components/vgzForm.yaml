@@ -1,4 +1,4 @@
-title: vgzForm
+title: vgz.form.form.title
 class: info.magnolia.module.form.templates.components.FormParagraph
 renderType: freemarker
 templateScript: /vgz-module/templates/form/form.ftl

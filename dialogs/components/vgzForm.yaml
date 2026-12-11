@@ -1,73 +1,74 @@
 form:
-  label: VGZ Form
+  label: vgz.form.dlg.title
   tabs:
     - name: tabMain
-      label: Form
+      label: vgz.form.dlg.tab.1
       fields:
         - name: formTitle
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: Title
+          label: vgz.form.dlg.tab.1.title
           i18n: true
         - name: formText
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: Text
+          label: vgz.form.dlg.tab.1.text
           i18n: true
           rows: 2
         - name: formName
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: Form Name
+          label: vgz.form.dlg.tab.1.name
+          i18n: true
 
     - name: tabSubmit
-      label: Submit settings
+      label: vgz.form.dlg.tab.2
       fields:
         - name: errorTitle
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: Error Title
+          label: vgz.form.dlg.tab.2.errorTitle
           i18n: true
         - name: successTitle
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: Success Title
+          label: vgz.form.dlg.tab.2.successTitle
           i18n: true
         - name: successMessage
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: Text
+          label: vgz.form.dlg.tab.2.successMessage
           i18n: true
         - name: trackMail
           class: info.magnolia.ui.form.field.definition.CheckboxFieldDefinition
-          label: Track Mail
-          buttonLabel: Enable log file based mail tracking
-          defaultValue: 'false'
+          label: vgz.form.dlg.tab.2.track
+          buttonLabel: vgz.form.dlg.tab.2.btn
+          defaultValue: "false"
           type: Boolean
 
     - name: tabContactEmail
-      label: E-Mail
+      label: vgz.form.dlg.tab.3
       fields:
         - name: contactMailFrom
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: From
-          description: 'You can use form field names with freemarker tags, e.g. ${email}'
+          label: vgz.form.dlg.tab.3.from
+          description: vgz.form.dlg.tab.3.from.desc
           rows: 1
           type: String
         - name: contactMailTo
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: To
-          description: 'You can use form field names with freemarker tags, e.g. ${email}'
+          label: vgz.form.dlg.tab.3.to
+          description: vgz.form.dlg.tab.3.from.desc
           rows: 1
           type: String
         - name: contactMailSubject
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: Subject
-          description: 'You can use form field names with freemarker tags, e.g. ${subject}'
+          label: vgz.form.dlg.tab.3.subject
+          description: vgz.form.dlg.tab.3.subject.desc
           i18n: true
           rows: 1
           type: String
         # Unique field name: the legacy-to-new-UI dialog converter drops duplicate names across tabs.
         - name: contactFreemarkerParams
           class: info.magnolia.module.form.fields.definition.StaticFormFieldDefinition
-          label: 'Available fields for freemarker syntax:'
+          label: vgz.form.dlg.tab.3.available
         - name: contentType
           class: info.magnolia.ui.form.field.definition.SwitchableFieldDefinition
-          label: Type
+          label: vgz.form.dlg.tab.3.type
           type: String
           options:
             - name: text
@@ -89,40 +90,40 @@ form:
               language: html
 
     - name: tabConfirmEmail
-      label: Confirmation E-Mail
+      label: vgz.form.dlg.tab.4
       fields:
         - name: sendConfirmation
           class: info.magnolia.ui.form.field.definition.CheckboxFieldDefinition
-          label: Send confirmation
-          buttonLabel: Send a confirmation email to the submitting user
-          defaultValue: 'false'
+          label: vgz.form.dlg.tab.4.check
+          buttonLabel: vgz.form.dlg.tab.4.check.btn
+          defaultValue: "false"
           type: Boolean
         - name: confirmMailFrom
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: From
-          description: 'You can use form field names with freemarker tags, e.g. ${email}'
+          label: vgz.form.dlg.tab.3.from
+          description: vgz.form.dlg.tab.3.from.desc
           rows: 1
           type: String
         - name: confirmMailTo
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: To
-          description: 'You can use form field names with freemarker tags, e.g. ${email}'
-          defaultValue: '${email}'
+          label: vgz.form.dlg.tab.3.to
+          description: vgz.form.dlg.tab.3.from.desc
+          defaultValue: "${email}"
           rows: 1
           type: String
         - name: confirmMailSubject
           class: info.magnolia.ui.form.field.definition.TextFieldDefinition
-          label: Subject
-          description: 'You can use form field names with freemarker tags, e.g. ${subject}'
+          label: vgz.form.dlg.tab.3.subject
+          description: vgz.form.dlg.tab.3.subject.desc
           i18n: true
           rows: 1
           type: String
         - name: confirmFreemarkerParams
           class: info.magnolia.module.form.fields.definition.StaticFormFieldDefinition
-          label: 'Available fields for freemarker syntax:'
+          label: vgz.form.dlg.tab.3.available
         - name: confirmContentType
           class: info.magnolia.ui.form.field.definition.SwitchableFieldDefinition
-          label: Type
+          label: vgz.form.dlg.tab.3.type=Type
           type: String
           options:
             - name: text
