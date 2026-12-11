@@ -1,0 +1,151 @@
+form:
+  label: vgz.form.dlg.title
+  tabs:
+    - name: tabMain
+      label: vgz.form.dlg.tab.1
+      fields:
+        - name: formTitle
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.1.title
+          i18n: true
+        - name: formText
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.1.text
+          i18n: true
+          rows: 2
+        - name: formName
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.1.name
+          i18n: true
+
+    - name: tabSubmit
+      label: vgz.form.dlg.tab.2
+      fields:
+        - name: errorTitle
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.2.errorTitle
+          i18n: true
+        - name: successTitle
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.2.successTitle
+          i18n: true
+        - name: successMessage
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.2.successMessage
+          i18n: true
+        - name: trackMail
+          class: info.magnolia.ui.form.field.definition.CheckboxFieldDefinition
+          label: vgz.form.dlg.tab.2.track
+          buttonLabel: vgz.form.dlg.tab.2.btn
+          defaultValue: "false"
+          type: Boolean
+
+    - name: tabContactEmail
+      label: vgz.form.dlg.tab.3
+      fields:
+        - name: contactMailFrom
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.3.from
+          description: vgz.form.dlg.tab.3.from.desc
+          rows: 1
+          type: String
+        - name: contactMailTo
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.3.to
+          description: vgz.form.dlg.tab.3.from.desc
+          rows: 1
+          type: String
+        - name: contactMailSubject
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.3.subject
+          description: vgz.form.dlg.tab.3.subject.desc
+          i18n: true
+          rows: 1
+          type: String
+        # Unique field name: the legacy-to-new-UI dialog converter drops duplicate names across tabs.
+        - name: contactFreemarkerParams
+          class: info.magnolia.module.form.fields.definition.StaticFormFieldDefinition
+          label: vgz.form.dlg.tab.3.available
+        - name: contentType
+          class: info.magnolia.ui.form.field.definition.SwitchableFieldDefinition
+          label: vgz.form.dlg.tab.3.type
+          type: String
+          options:
+            - name: text
+              label: text
+              value: text
+              selected: true
+            - name: html
+              label: html
+              value: html
+              selected: false
+          fields:
+            - name: text
+              class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+              i18n: true
+              rows: 10
+            - name: html
+              class: info.magnolia.ui.form.field.definition.CodeFieldDefinition
+              i18n: true
+              language: html
+
+    - name: tabConfirmEmail
+      label: vgz.form.dlg.tab.4
+      fields:
+        - name: sendConfirmation
+          class: info.magnolia.ui.form.field.definition.CheckboxFieldDefinition
+          label: vgz.form.dlg.tab.4.check
+          buttonLabel: vgz.form.dlg.tab.4.check.btn
+          defaultValue: "false"
+          type: Boolean
+        - name: confirmMailFrom
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.3.from
+          description: vgz.form.dlg.tab.3.from.desc
+          rows: 1
+          type: String
+        - name: confirmMailTo
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.3.to
+          description: vgz.form.dlg.tab.3.from.desc
+          defaultValue: "${email}"
+          rows: 1
+          type: String
+        - name: confirmMailSubject
+          class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+          label: vgz.form.dlg.tab.3.subject
+          description: vgz.form.dlg.tab.3.subject.desc
+          i18n: true
+          rows: 1
+          type: String
+        - name: confirmFreemarkerParams
+          class: info.magnolia.module.form.fields.definition.StaticFormFieldDefinition
+          label: vgz.form.dlg.tab.3.available
+        - name: confirmContentType
+          class: info.magnolia.ui.form.field.definition.SwitchableFieldDefinition
+          label: vgz.form.dlg.tab.3.type=Type
+          type: String
+          options:
+            - name: text
+              label: text
+              value: text
+              selected: true
+            - name: html
+              label: html
+              value: html
+              selected: false
+          fields:
+            - name: text
+              class: info.magnolia.ui.form.field.definition.TextFieldDefinition
+              i18n: true
+              rows: 10
+            - name: html
+              class: info.magnolia.ui.form.field.definition.CodeFieldDefinition
+              i18n: true
+              language: html
+
+actions:
+  commit:
+    class: info.magnolia.ui.dialog.action.SaveDialogActionDefinition
+  cancel:
+    class: info.magnolia.ui.dialog.action.CancelDialogActionDefinition
