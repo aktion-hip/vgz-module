@@ -11,3 +11,5 @@ areas:
         id: vgz-module:components/vgzText
       form:
         id: form:components/form
+      vgzForm:
+        id: vgz-module:components/vgzForm
